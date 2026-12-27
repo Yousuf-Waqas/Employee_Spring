@@ -49,5 +49,10 @@ public class EmpService {
 		}
 		return empRepository.save(exsisting);
 	}
+	public Employee partialUpdateSalary(int id, long salary) {
+	    Employee existing = findById(id); 
+	    existing.setSalary(salary);
+	    return empRepository.save(existing);
+	}
 
 }

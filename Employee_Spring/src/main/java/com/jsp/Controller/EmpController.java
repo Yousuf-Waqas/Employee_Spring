@@ -4,11 +4,13 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.jsp.Entity.Employee;
@@ -40,6 +42,9 @@ public class EmpController {
 	public Employee updateAll(@PathVariable int id,@RequestBody Employee UpdateEmp) {
 		return empService.updateAll(id,UpdateEmp);
 	}
-	
+	@PatchMapping("/partialUpdate/{id}/salary")
+	public Employee partialUpdateSalary(@PathVariable int id, @RequestParam long salary) {
+	    return empService.partialUpdateSalary(id, salary);
+	}
 
 }
