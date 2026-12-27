@@ -1,0 +1,38 @@
+package com.jsp.Controller;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.jsp.Entity.Employee;
+import com.jsp.Service.EmpService;
+
+@RestController
+@RequestMapping("/employees")
+public class EmpController {
+	@Autowired
+	private EmpService empService;
+	@PostMapping("/save1")
+	public Employee save(@RequestBody Employee employee) {
+		return empService.save(employee);
+	}
+	@PostMapping("/saveAll")
+	public List<Employee> saveAll(@RequestBody List<Employee> employees) {
+		return empService.saveAll(employees);
+	}
+	@GetMapping("/findAll")
+	public List<Employee> findAll(){
+		return empService.findAll();
+	}
+	@GetMapping("/findbyId/{id}")
+	public Employee findById(@PathVariable int id) {
+		return empService.findById(id);
+	}
+
+}
