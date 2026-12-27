@@ -33,5 +33,21 @@ public class EmpService {
 	    Optional<Employee> optionalEmp = empRepository.findById(id);
 	    return optionalEmp.orElseThrow(() -> new RuntimeException("Employee not found with id: " + id));
 	}
+	public Employee updateAll(int id, Employee editEmp) {
+		Employee exsisting=findById(id);
+		if(editEmp.getAge()!=null) {
+		exsisting.setAge(editEmp.getAge());
+		}
+		if(editEmp.getSalary()!=0) {
+		exsisting.setSalary(editEmp.getSalary());
+		}
+		if(editEmp.getName()!=null) {
+		exsisting.setName(editEmp.getName());
+		}
+		if(editEmp.getMobile()!=null) {
+		exsisting.setMobile(editEmp.getMobile());
+		}
+		return empRepository.save(exsisting);
+	}
 
 }
