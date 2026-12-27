@@ -24,9 +24,14 @@ public class EmpService {
 	public List<Employee> findAll(){
 		return empRepository.findAll();
 	}
+//	public Employee findById(int id) {
+//		Optional<Employee> optionalEmp=empRepository.findById(id);
+//		return optionalEmp.orElse(null);
+//	}
+	//adding runtime exception because when searching by id its returning default values for id which is not there
 	public Employee findById(int id) {
-		Optional<Employee> optionalEmp=empRepository.findById(id);
-		return optionalEmp.orElse(null);
+	    Optional<Employee> optionalEmp = empRepository.findById(id);
+	    return optionalEmp.orElseThrow(() -> new RuntimeException("Employee not found with id: " + id));
 	}
 
 }
