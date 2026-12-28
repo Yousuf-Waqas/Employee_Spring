@@ -61,7 +61,10 @@ public class EmpController {
 	public String deleteAll() {
 		empService.deleteAll();
 		return "All Employee Deleted";
-		
+	}
+	@GetMapping("/salaryGreaterThan/{salary}")
+	public List<Employee> findBySalaryGreaterThan(@PathVariable long salary){
+		return empService.findBySalaryGreaterThan(salary);
 	}
 
 }

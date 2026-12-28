@@ -17,4 +17,7 @@ public interface EmpRepository extends JpaRepository<Employee, Integer>{
 	//we have to pass the whole name to find the user
 	@Query("SELECT e FROM Employee e WHERE LOWER(e.name) = LOWER(:name)")
 	List<Employee> findByName(@Param("name") String name);
+	//finding salary greater than given amount
+	List<Employee> findBySalaryGreaterThan(long salary);
+	
 }

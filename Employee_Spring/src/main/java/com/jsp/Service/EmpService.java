@@ -64,5 +64,9 @@ public class EmpService {
 	public void deleteAll() {
 		empRepository.deleteAll();
 	}
+	public List<Employee> findBySalaryGreaterThan(long salary){
+		return empRepository.findBySalaryGreaterThan(salary);
+	}
+	
 
 }
