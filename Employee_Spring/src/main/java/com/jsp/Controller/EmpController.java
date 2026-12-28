@@ -70,5 +70,9 @@ public class EmpController {
 	public List<Employee> findBySalaryLessThan(@PathVariable long salary){
 		return empService.findBySalaryLessThan(salary);
 	}
+	@GetMapping("/salaryBetween/{min}/{max}")
+	public List<Employee> findBySalaryBetween(@PathVariable long min,@PathVariable long max){
+		return empService.findBySalaryBetween(min,max);
+	}
 
 }

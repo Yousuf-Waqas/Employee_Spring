@@ -70,6 +70,9 @@ public class EmpService {
 	public List<Employee> findBySalaryLessThan(long salary){
 		return empRepository.findBySalaryLessThan(salary);
 	}
+	public List<Employee> findBySalaryBetween(long min,long max){
+		return empRepository.findBySalaryBetween(min,max);
+	}
 	
 
 }

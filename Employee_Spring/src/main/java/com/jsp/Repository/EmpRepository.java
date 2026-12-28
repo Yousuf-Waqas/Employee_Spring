@@ -21,5 +21,8 @@ public interface EmpRepository extends JpaRepository<Employee, Integer>{
 	List<Employee> findBySalaryGreaterThan(long salary);
 	//finding salary lower than given amount
 	List<Employee> findBySalaryLessThan(long salary);
+	//finding salary between the range
+	List<Employee> findBySalaryBetween(long min, long max);
+	
 	
 }
