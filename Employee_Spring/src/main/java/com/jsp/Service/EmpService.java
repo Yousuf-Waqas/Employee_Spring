@@ -22,7 +22,7 @@ public class EmpService {
 		return empRepository.saveAll(employees);
 	}
 	public List<Employee> findAll(){
-		return empRepository.findAll();
+		return empRepository.findAllByOrderByIdAsc();
 	}
 //	public Employee findById(int id) {
 //		Optional<Employee> optionalEmp=empRepository.findById(id);
@@ -33,26 +33,36 @@ public class EmpService {
 	    Optional<Employee> optionalEmp = empRepository.findById(id);
 	    return optionalEmp.orElseThrow(() -> new RuntimeException("Employee not found with id: " + id));
 	}
+	public List<Employee> findByName(String name){
+		return empRepository.findByName(name);
+	}
 	public Employee updateAll(int id, Employee editEmp) {
-		Employee exsisting=findById(id);
+		Employee existing=findById(id);
 		if(editEmp.getAge()!=null) {
-		exsisting.setAge(editEmp.getAge());
+			existing.setAge(editEmp.getAge());
 		}
 		if(editEmp.getSalary()!=0) {
-		exsisting.setSalary(editEmp.getSalary());
+			existing.setSalary(editEmp.getSalary());
 		}
 		if(editEmp.getName()!=null) {
-		exsisting.setName(editEmp.getName());
+			existing.setName(editEmp.getName());
 		}
 		if(editEmp.getMobile()!=null) {
-		exsisting.setMobile(editEmp.getMobile());
+			existing.setMobile(editEmp.getMobile());
 		}
-		return empRepository.save(exsisting);
+		return empRepository.save(existing);
 	}
 	public Employee partialUpdateSalary(int id, long salary) {
 	    Employee existing = findById(id); 
 	    existing.setSalary(salary);
 	    return empRepository.save(existing);
+	}
+	public void deleteById(int id) {
+		Employee existing=findById(id);
+		empRepository.delete(existing);
+	}
+	public void deleteAll() {
+		empRepository.deleteAll();
 	}
 
 }

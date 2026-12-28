@@ -3,6 +3,7 @@ package com.jsp.Controller;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -38,13 +39,29 @@ public class EmpController {
 	public Employee findById(@PathVariable int id) {
 		return empService.findById(id);
 	}
+	@GetMapping("/findByName/{name}")
+	public List<Employee> findByName(@PathVariable String name){
+		return empService.findByName(name);
+	}
 	@PutMapping("/updateAll/{id}")
 	public Employee updateAll(@PathVariable int id,@RequestBody Employee UpdateEmp) {
 		return empService.updateAll(id,UpdateEmp);
 	}
+	
 	@PatchMapping("/partialUpdate/{id}/salary")
 	public Employee partialUpdateSalary(@PathVariable int id, @RequestParam long salary) {
 	    return empService.partialUpdateSalary(id, salary);
+	}
+	@DeleteMapping("/deleteById/{id}")
+	public String deleteById(@PathVariable int id) {
+		empService.deleteById(id);
+		return "Employee deleted with id: " + id;
+	}
+	@DeleteMapping("/deleteAll")
+	public String deleteAll() {
+		empService.deleteAll();
+		return "All Employee Deleted";
+		
 	}
 
 }
