@@ -67,6 +67,9 @@ public class EmpService {
 	public List<Employee> findBySalaryGreaterThan(long salary){
 		return empRepository.findBySalaryGreaterThan(salary);
 	}
+	public List<Employee> findBySalaryLessThan(long salary){
+		return empRepository.findBySalaryLessThan(salary);
+	}
 	
 
 }

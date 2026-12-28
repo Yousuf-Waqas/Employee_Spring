@@ -19,5 +19,7 @@ public interface EmpRepository extends JpaRepository<Employee, Integer>{
 	List<Employee> findByName(@Param("name") String name);
 	//finding salary greater than given amount
 	List<Employee> findBySalaryGreaterThan(long salary);
+	//finding salary lower than given amount
+	List<Employee> findBySalaryLessThan(long salary);
 	
 }

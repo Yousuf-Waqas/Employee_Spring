@@ -66,5 +66,9 @@ public class EmpController {
 	public List<Employee> findBySalaryGreaterThan(@PathVariable long salary){
 		return empService.findBySalaryGreaterThan(salary);
 	}
+	@GetMapping("/salaryLowerThan/{salary}")
+	public List<Employee> findBySalaryLessThan(@PathVariable long salary){
+		return empService.findBySalaryLessThan(salary);
+	}
 
 }
