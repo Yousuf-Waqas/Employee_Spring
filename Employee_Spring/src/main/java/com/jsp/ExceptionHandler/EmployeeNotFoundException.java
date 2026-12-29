@@ -5,6 +5,6 @@ public class EmployeeNotFoundException extends RuntimeException {
 		super(message);
 	}
 	public EmployeeNotFoundException() {
-		super("Employee Not Found");
+		super("Employee Not Found in the database");
 	}
 }
