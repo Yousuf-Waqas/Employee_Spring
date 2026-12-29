@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.jsp.Entity.Employee;
+import com.jsp.ExceptionHandler.EmployeeNotFoundException;
 import com.jsp.Repository.EmpRepository;
 
 @Service
@@ -31,10 +32,14 @@ public class EmpService {
 	//adding runtime exception because when searching by id its returning default values for id which is not there
 	public Employee findById(int id) {
 	    Optional<Employee> optionalEmp = empRepository.findById(id);
-	    return optionalEmp.orElseThrow(() -> new RuntimeException("Employee not found with id: " + id));
+	    return optionalEmp.orElseThrow(() -> new EmployeeNotFoundException("Employee not found with id: " + id));
 	}
 	public List<Employee> findByName(String name){
-		return empRepository.findByName(name);
+		List<Employee> list= empRepository.findByName(name);
+		if(list.isEmpty()) {
+			throw new EmployeeNotFoundException("No Employee found with this name: "+name);
+		}
+		return list;
 	}
 	public Employee updateAll(int id, Employee editEmp) {
 		Employee existing=findById(id);
@@ -65,14 +70,22 @@ public class EmpService {
 		empRepository.deleteAll();
 	}
 	public List<Employee> findBySalaryGreaterThan(long salary){
-		return empRepository.findBySalaryGreaterThan(salary);
+		List<Employee>list= empRepository.findBySalaryGreaterThan(salary);
+		if(list.isEmpty()) {
+			throw new EmployeeNotFoundException("No Employee found with salary greater than"+salary);
+		}
+		return list;
 	}
 	public List<Employee> findBySalaryLessThan(long salary){
 		return empRepository.findBySalaryLessThan(salary);
 	}
 	public List<Employee> findBySalaryBetween(long min,long max){
-		return empRepository.findBySalaryBetween(min,max);
-	}
+		List<Employee> list = empRepository.findBySalaryBetween(min, max);
+		if (list.isEmpty()) {
+			throw new EmployeeNotFoundException("No employee found with salary between " + min + " and " + max);
+		}
+		return list;
+		}
 	
 
 }
