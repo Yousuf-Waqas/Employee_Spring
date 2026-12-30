@@ -20,6 +20,8 @@ public class Employee {
 	@ManyToOne
 	@JoinColumn(name="dept_id")
 	private Department dept;
+	
+
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private int id;
@@ -102,10 +104,11 @@ public class Employee {
 	public void setMobile(String mobile) {
 		this.mobile = mobile;
 	}
+	public Department getDept() {
+		return dept;
+	}
 
-
-
-
-	
-
+	public void setDept(Department dept) {
+		this.dept = dept;
+	}
 }

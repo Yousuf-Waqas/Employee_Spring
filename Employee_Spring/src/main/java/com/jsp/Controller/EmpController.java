@@ -13,7 +13,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-
 import com.jsp.Entity.Employee;
 
 import com.jsp.Service.EmpService;
@@ -54,6 +53,7 @@ public class EmpController {
 	public Employee partialUpdateSalary(@PathVariable int id, @RequestParam long salary) {
 	    return empService.partialUpdateSalary(id, salary);
 	}
+	
 	@DeleteMapping("/deleteById/{id}")
 	public String deleteById(@PathVariable int id) {
 		empService.deleteById(id);
@@ -76,5 +76,10 @@ public class EmpController {
 	public List<Employee> findBySalaryBetween(@PathVariable long min,@PathVariable long max){
 		return empService.findBySalaryBetween(min,max);
 	}
+	@PatchMapping("/set-dept/{id}/{deptId}")
+	public Employee updateDept(@PathVariable int id,@PathVariable int deptId) {
+		return empService.updateDept(id,deptId); 
+	}
+			
 
 }

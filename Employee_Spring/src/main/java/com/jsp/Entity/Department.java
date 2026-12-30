@@ -13,7 +13,8 @@ import jakarta.validation.constraints.Size;
 public class Department {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private int id;
+	private int dept_id;
+	
 	@NotBlank(message = "Location is required")
 	private String location;
 	@NotBlank(message = "Pincode is required")
@@ -23,18 +24,20 @@ public class Department {
 	@NotBlank(message = "Department is required")
 	private String deptName;
 	
+	public int getDept_id() {
+		return dept_id;
+	}
+	public void setDept_id(int dept_id) {
+		this.dept_id = dept_id;
+	}
+	
 	public String getDeptName() {
 		return deptName;
 	}
 	public void setDeptName(String deptName) {
 		this.deptName = deptName;
 	}
-	public int getId() {
-		return id;
-	}
-	public void setId(int id) {
-		this.id = id;
-	}
+	
 	public String getLocation() {
 		return location;
 	}

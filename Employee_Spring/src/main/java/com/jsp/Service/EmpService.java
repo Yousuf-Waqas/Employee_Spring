@@ -8,14 +8,18 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.jsp.Entity.Department;
 import com.jsp.Entity.Employee;
 import com.jsp.ExceptionHandler.EmployeeNotFoundException;
+import com.jsp.Repository.DeptRepository;
 import com.jsp.Repository.EmpRepository;
 
 @Service
 public class EmpService {
 	@Autowired
 	EmpRepository empRepository;
+	@Autowired
+	DeptRepository deptRepository;
 	public Employee save(Employee employee) {
 		return empRepository.save(employee);
 	}
@@ -62,6 +66,7 @@ public class EmpService {
 	    existing.setSalary(salary);
 	    return empRepository.save(existing);
 	}
+	
 	public void deleteById(int id) {
 		Employee existing=findById(id);
 		empRepository.delete(existing);
@@ -86,6 +91,12 @@ public class EmpService {
 		}
 		return list;
 		}
+	public Employee updateDept(int id,int deptId) {
+		Employee existing=findById(id);
+		Department dept=deptRepository.findById(deptId).orElseThrow(()-> new RuntimeException("Department not found"));
+		existing.setDept(dept);
+		return empRepository.save(existing);
+	}
 	
 
 }
