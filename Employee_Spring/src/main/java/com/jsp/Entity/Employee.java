@@ -4,6 +4,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
@@ -14,6 +16,10 @@ import jakarta.validation.constraints.Size;
 
 @Entity
 public class Employee {
+
+	@ManyToOne
+	@JoinColumn(name="dept_id")
+	private Department dept;
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private int id;
