@@ -18,7 +18,7 @@ public class Employee {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private int id;
 	@NotBlank(message = "name is required")
-	@Size(min=3,max=20,message = "length should be between 3 to 20")
+	@Size(min=3,max=20,message = "Name length should be between 3 to 20")
 	private String name;
 	@NotNull(message = "Age is required")
 	@Positive(message = "Age must be positive")
@@ -30,6 +30,7 @@ public class Employee {
 	
 
 	@Email(message = "Proper format")
+	@NotBlank(message = "Email cannot be empty")
 	private String email;
 	@NotBlank(message = "Password is required")
 

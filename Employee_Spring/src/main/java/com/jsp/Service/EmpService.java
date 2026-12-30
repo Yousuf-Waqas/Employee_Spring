@@ -72,7 +72,7 @@ public class EmpService {
 	public List<Employee> findBySalaryGreaterThan(long salary){
 		List<Employee>list= empRepository.findBySalaryGreaterThan(salary);
 		if(list.isEmpty()) {
-			throw new EmployeeNotFoundException("No Employee found with salary greater than"+salary);
+			throw new EmployeeNotFoundException("No Employee found with salary greater than "+salary);
 		}
 		return list;
 	}

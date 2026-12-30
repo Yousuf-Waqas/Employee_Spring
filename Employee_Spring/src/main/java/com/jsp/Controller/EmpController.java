@@ -18,13 +18,15 @@ import com.jsp.Entity.Employee;
 
 import com.jsp.Service.EmpService;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping("/employees")
 public class EmpController {
 	@Autowired
 	private EmpService empService;
 	@PostMapping("/save1")
-	public Employee save(@RequestBody Employee employee) {
+	public Employee save(@Valid @RequestBody Employee employee) {
 		return empService.save(employee);
 	}
 	@PostMapping("/saveAll")
@@ -44,7 +46,7 @@ public class EmpController {
 		return empService.findByName(name);
 	}
 	@PutMapping("/updateAll/{id}")
-	public Employee updateAll(@PathVariable int id,@RequestBody Employee UpdateEmp) {
+	public Employee updateAll(@PathVariable int id,@Valid @RequestBody Employee UpdateEmp) {
 		return empService.updateAll(id,UpdateEmp);
 	}
 	
