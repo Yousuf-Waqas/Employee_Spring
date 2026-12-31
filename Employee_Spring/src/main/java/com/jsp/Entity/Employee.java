@@ -1,5 +1,7 @@
 package com.jsp.Entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -18,6 +20,7 @@ import jakarta.validation.constraints.Size;
 public class Employee {
 
 	@ManyToOne
+	@JsonBackReference
 	@JoinColumn(name="dept_id")
 	private Department dept;
 	
