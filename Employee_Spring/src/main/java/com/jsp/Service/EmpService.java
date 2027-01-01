@@ -2,12 +2,14 @@ package com.jsp.Service;
 
 
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.jsp.Dto.EmployeeResponse;
 import com.jsp.Entity.Department;
 import com.jsp.Entity.Employee;
 import com.jsp.ExceptionHandler.EmployeeNotFoundException;
@@ -97,6 +99,47 @@ public class EmpService {
 		existing.setDept(dept);
 		return empRepository.save(existing);
 	}
+	//to see the dept in the employee data we are connecting
+	//EmpResponse to our service to see out emp dept also 
+	public EmployeeResponse getEmployeeDtoById(int id) {
+	    Employee emp = findById(id); // existing method
+
+	    EmployeeResponse dto = new EmployeeResponse();
+	    dto.setId(emp.getId());
+	    dto.setName(emp.getName());
+	    dto.setEmail(emp.getEmail());
+	    dto.setSalary(emp.getSalary());
+
+	    if (emp.getDept() != null) {
+	        dto.setDeptId(emp.getDept().getDept_id());
+	        dto.setDeptName(emp.getDept().getDeptName());
+	        dto.setLocation(emp.getDept().getLocation());
+	    }
+	    return dto;
+	}
+
+	public List<EmployeeResponse> getAllEmployeeDtos() {
+	    List<Employee> list = empRepository.findAll();
+	    List<EmployeeResponse> result = new ArrayList<>();
+
+	    for (Employee emp : list) {
+	        EmployeeResponse dto = new EmployeeResponse();
+	        dto.setId(emp.getId());
+	        dto.setName(emp.getName());
+	        dto.setEmail(emp.getEmail());
+	        dto.setSalary(emp.getSalary());
+
+	        if (emp.getDept() != null) {
+	            dto.setDeptId(emp.getDept().getDept_id());
+	            dto.setDeptName(emp.getDept().getDeptName());
+	            dto.setLocation(emp.getDept().getLocation());
+	        }
+	        result.add(dto);
+	    }
+	    return result;
+	}
+		
+	
 	
 
 }

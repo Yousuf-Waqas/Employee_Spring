@@ -13,6 +13,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+
+import com.jsp.Dto.EmployeeResponse;
 import com.jsp.Entity.Employee;
 
 import com.jsp.Service.EmpService;
@@ -33,12 +35,16 @@ public class EmpController {
 		return empService.saveAll(employees);
 	}
 	@GetMapping("/findAll")
-	public List<Employee> findAll(){
-		return empService.findAll();
+//	public List<Employee> findAll(){
+	public List<EmployeeResponse> findAll() {
+//		return empService.findAll();
+		return empService.getAllEmployeeDtos();
 	}
 	@GetMapping("/findbyId/{id}")
-	public Employee findById(@PathVariable int id) {
-		return empService.findById(id);
+//	public Employee findById(@PathVariable int id) {
+//		return empService.findById(id);
+	public EmployeeResponse findById(@PathVariable int id) {
+		return empService.getEmployeeDtoById(id);
 	}
 	@GetMapping("/findByName/{name}")
 	public List<Employee> findByName(@PathVariable String name){
