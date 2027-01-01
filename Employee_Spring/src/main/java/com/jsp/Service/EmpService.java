@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 import com.jsp.Dto.EmployeeResponse;
 import com.jsp.Entity.Department;
 import com.jsp.Entity.Employee;
+import com.jsp.ExceptionHandler.DepartmentNotFoundException;
 import com.jsp.ExceptionHandler.EmployeeNotFoundException;
 import com.jsp.Repository.DeptRepository;
 import com.jsp.Repository.EmpRepository;
@@ -95,7 +96,7 @@ public class EmpService {
 		}
 	public Employee updateDept(int id,int deptId) {
 		Employee existing=findById(id);
-		Department dept=deptRepository.findById(deptId).orElseThrow(()-> new RuntimeException("Department not found"));
+		Department dept=deptRepository.findById(deptId).orElseThrow(()-> new DepartmentNotFoundException("Department not found with id: " + deptId));
 		existing.setDept(dept);
 		return empRepository.save(existing);
 	}

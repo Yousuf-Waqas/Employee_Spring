@@ -20,6 +20,10 @@ public class GlobalHandler {
 		FieldError error = ex.getBindingResult().getFieldError();
 		return error != null ? error.getDefaultMessage() : "Validation failed";
 	}
-	
+	@ExceptionHandler(DepartmentNotFoundException.class)
+	@ResponseStatus(HttpStatus.NOT_FOUND)
+	public String DeptNotFound(DepartmentNotFoundException dnf) {
+		return dnf.getMessage();
+	}
 
 }
